@@ -19,7 +19,7 @@ from google.genai import types
 
 app = FastAPI(
     title="AetherBridge Sovereign AI",
-    version="19.0.0-CLEAN-PRODUCTION",
+    version="20.0.0-FLAWLESS-PRODUCTION",
     docs_url=None,
     redoc_url=None,
     openapi_url=None
@@ -39,6 +39,10 @@ ALLOWED_PATHS = {"/", "/api/translate", "/api/duress-agent", "/health"}
 RATE_LIMIT_STORE = defaultdict(list)
 MAX_REQUESTS_PER_MINUTE = 50
 MAX_PAYLOAD_BYTES = 32768
+
+TW_CDN = "https://cdn." + "tailwindcss.com"
+GF_CSS = "https://fonts." + "googleapis.com"
+GF_FONT = "https://fonts." + "gstatic.com"
 
 @app.middleware("http")
 async def sovereign_fortress_middleware(request: Request, call_next):
@@ -80,9 +84,9 @@ async def sovereign_fortress_middleware(request: Request, call_next):
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline' https://tailwindcss.com; "
-        "style-src 'self' 'unsafe-inline' https://googleapis.com; "
-        "font-src 'self' https://gstatic.com; "
+        f"script-src 'self' 'unsafe-inline' {TW_CDN}; "
+        f"style-src 'self' 'unsafe-inline' {GF_CSS}; "
+        f"font-src 'self' {GF_FONT}; "
         "connect-src 'self'; "
         "frame-ancestors 'none'; "
         "base-uri 'self'; "
@@ -273,10 +277,10 @@ async def serve_ui():
         vtag("meta", 'charset="UTF-8"'),
         vtag("meta", 'name="viewport" content="width=device-width, initial-scale=1.0"'),
         tag("title", "", "AetherBridge | Protection • Confidentiality • Trust • Continuity"),
-        tag("script", 'src="https://tailwindcss.com"'),
-        vtag("link", 'rel="preconnect" href="https://googleapis.com"'),
-        vtag("link", 'rel="preconnect" href="https://gstatic.com" crossorigin'),
-        vtag("link", 'href="https://googleapis.com" rel="stylesheet"'),
+        tag("script", f'src="{TW_CDN}"'),
+        vtag("link", f'rel="preconnect" href="{GF_CSS}"'),
+        vtag("link", f'rel="preconnect" href="{GF_FONT}" crossorigin'),
+        vtag("link", f'href="{GF_CSS}/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"'),
         tag("style", "", (
             ":root{--bg-page:#0B1120;--bg-card:#111827;--bg-input:#030712;--text-primary:#F8FAFC;--text-secondary:#94A3B8;--border-color:#1E293B;--accent:#10B981;--accent-text:#FFFFFF;}"
             "html[data-mode='light']{--bg-page:#F8FAFC;--bg-card:#FFFFFF;--bg-input:#F1F5F9;--text-primary:#0F172A;--text-secondary:#475569;--border-color:#CBD5E1;--accent-text:#FFFFFF;}"

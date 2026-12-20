@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Muna Issa. All Rights Reserved.
-# Project: AetherBridge Sovereign AI - Enterprise Fortress & Tactical Duress Edition
+# Project: AetherBridge Sovereign AI - Deep Royal Blue Enterprise Edition
 # Security Pillars: Protection | Confidentiality | Trust | Continuity
 
 import os
@@ -19,7 +19,7 @@ from google.genai import types
 
 app = FastAPI(
     title="AetherBridge Sovereign AI",
-    version="20.0.0-FLAWLESS-PRODUCTION",
+    version="22.0.0-ROYAL-BLUE-EDITION",
     docs_url=None,
     redoc_url=None,
     openapi_url=None
@@ -276,21 +276,23 @@ async def serve_ui():
     head_html = "".join([
         vtag("meta", 'charset="UTF-8"'),
         vtag("meta", 'name="viewport" content="width=device-width, initial-scale=1.0"'),
-        tag("title", "", "AetherBridge | Protection • Confidentiality • Trust • Continuity"),
+        tag("title", "", "AetherBridge. | Sovereign Zero-Trust AI & Diplomatic Voice"),
         tag("script", f'src="{TW_CDN}"'),
         vtag("link", f'rel="preconnect" href="{GF_CSS}"'),
         vtag("link", f'rel="preconnect" href="{GF_FONT}" crossorigin'),
-        vtag("link", f'href="{GF_CSS}/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"'),
+        vtag("link", f'href="{GF_CSS}/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"'),
         tag("style", "", (
-            ":root{--bg-page:#0B1120;--bg-card:#111827;--bg-input:#030712;--text-primary:#F8FAFC;--text-secondary:#94A3B8;--border-color:#1E293B;--accent:#10B981;--accent-text:#FFFFFF;}"
-            "html[data-mode='light']{--bg-page:#F8FAFC;--bg-card:#FFFFFF;--bg-input:#F1F5F9;--text-primary:#0F172A;--text-secondary:#475569;--border-color:#CBD5E1;--accent-text:#FFFFFF;}"
-            "body{background-color:var(--bg-page);color:var(--text-primary);font-family:'Inter',system-ui,sans-serif;transition:background-color .2s,color .2s;}"
-            ".fast-card{background-color:var(--bg-card);border:1px solid var(--border-color);}"
-            ".fast-input{background-color:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);}"
-            ".fast-input:focus{outline:none;border-color:var(--accent);}"
-            ".fast-btn{transition:transform .1s,opacity .15s;cursor:pointer;user-select:none;}"
-            ".fast-btn:active{transform:scale(.97);}"
-            ".accent-bg{background-color:var(--accent);color:var(--accent-text);}"
+            ":root{--bg-page:#F4F7FB;--bg-card:#FFFFFF;--bg-input:#EFF4FA;--text-primary:#0B132B;--text-secondary:#475569;--border-color:#DCE4F0;--accent:#2563EB;--accent-2:#1D4ED8;--accent-text:#FFFFFF;}"
+            "html[data-mode='dark']{--bg-page:#060B19;--bg-card:#0D152A;--bg-input:#080E1E;--text-primary:#F8FAFC;--text-secondary:#94A3B8;--border-color:#1B2845;--accent:#3B82F6;--accent-2:#2563EB;--accent-text:#FFFFFF;}"
+            "body{background-color:var(--bg-page);color:var(--text-primary);font-family:'Plus Jakarta Sans',system-ui,sans-serif;transition:background-color .2s,color .2s;}"
+            ".royal-hero{background:radial-gradient(circle at 50% 0%,#1E3A8A 0%,#0F172A 55%,#060B19 100%);}"
+            ".ent-card{background-color:var(--bg-card);border:1px solid var(--border-color);box-shadow:0 10px 30px -5px rgba(15,23,42,.08);}"
+            ".ent-input{background-color:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);}"
+            ".ent-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18);}"
+            ".ent-btn{transition:all .15s ease;cursor:pointer;user-select:none;}"
+            ".ent-btn:active{transform:scale(.98);}"
+            ".royal-pill{background:linear-gradient(135deg,#3B82F6 0%,#2563EB 50%,#1D4ED8 100%);color:#FFFFFF;box-shadow:0 6px 20px -3px rgba(37,99,235,.45);}"
+            ".glass-pill{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#FFFFFF;}"
             ".accent-fg{color:var(--accent);}.muted-fg{color:var(--text-secondary);}.border-theme{border-color:var(--border-color);}"
             ".wave-bar{width:4px;height:10px;background-color:var(--accent);border-radius:999px;}"
             ".speaking .wave-bar{animation:waveBounce .8s ease-in-out infinite;}"
@@ -300,31 +302,33 @@ async def serve_ui():
         ))
     ])
 
-    header_html = tag("header", 'class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-theme"', "".join([
-        tag("div", 'class="flex items-center gap-3"',
-            tag("div", 'class="w-11 h-11 rounded-xl fast-card flex items-center justify-center text-2xl shadow-sm"', "🛡️") +
-            tag("div", "",
-                tag("h1", 'class="text-xl md:text-2xl font-extrabold flex items-center gap-2"', "AetherBridge " + tag("span", 'class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-bg"', "Enterprise Fortress")) +
-                tag("p", 'class="text-xs muted-fg"', "Protection • Confidentiality • Trust • Continuity • Tactical Duress"))),
-        tag("div", 'class="flex flex-wrap items-center gap-2"', "".join([
-            tag("div", 'class="fast-card p-1 rounded-xl flex items-center gap-1 text-xs font-bold"',
-                tag("button", 'type="button" onclick="setColorMode(\'dark\')" id="mode-dark" class="fast-btn px-2.5 py-1.5 rounded-lg"', "🌙 Dark") +
-                tag("button", 'type="button" onclick="setColorMode(\'light\')" id="mode-light" class="fast-btn px-2.5 py-1.5 rounded-lg"', "☀️ Light") +
-                tag("button", 'type="button" onclick="setColorMode(\'system\')" id="mode-system" class="fast-btn px-2.5 py-1.5 rounded-lg"', "💻 System")),
-            tag("div", 'class="fast-card px-2.5 py-1.5 rounded-xl flex items-center gap-1.5"',
-                tag("button", 'type="button" onclick="setAccentColor(\'#10B981\')" class="fast-btn w-4 h-4 rounded-full bg-emerald-500" title="Emerald"') +
-                tag("button", 'type="button" onclick="setAccentColor(\'#3B82F6\')" class="fast-btn w-4 h-4 rounded-full bg-blue-500" title="Sapphire"') +
-                tag("button", 'type="button" onclick="setAccentColor(\'#F59E0B\')" class="fast-btn w-4 h-4 rounded-full bg-amber-500" title="Amber"') +
-                tag("button", 'type="button" onclick="setAccentColor(\'#8B5CF6\')" class="fast-btn w-4 h-4 rounded-full bg-violet-500" title="Amethyst"') +
-                vtag("input", 'type="color" id="custom-picker" oninput="setAccentColor(this.value)" value="#10B981" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" title="Custom Color"')),
-            tag("button", 'type="button" onclick="toggleHelp(true)" class="fast-btn fast-card px-3 py-1.5 rounded-xl text-xs font-bold accent-fg flex items-center gap-1"', "💡 Help")
+    hero_html = tag("section", 'class="royal-hero text-white pt-5 pb-16 px-4 md:px-8 border-b border-blue-900/40"', "".join([
+        tag("nav", 'class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 pb-9"', "".join([
+            tag("div", 'class="flex items-center gap-2.5"',
+                tag("div", 'class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-400 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-blue-500/30"', "A") +
+                tag("span", 'class="text-xl md:text-2xl font-extrabold tracking-tight"', "AetherBridge" + tag("span", 'class="text-blue-400"', "."))),
+            tag("div", 'class="flex items-center gap-2"', "".join([
+                tag("div", 'class="bg-white/10 backdrop-blur-md p-1 rounded-full flex items-center gap-1 text-xs font-semibold border border-white/15"',
+                    tag("button", 'type="button" onclick="setColorMode(\'light\')" id="mode-light" class="ent-btn px-3 py-1 rounded-full"', "☀️ Light") +
+                    tag("button", 'type="button" onclick="setColorMode(\'dark\')" id="mode-dark" class="ent-btn px-3 py-1 rounded-full"', "🌙 Dark") +
+                    tag("button", 'type="button" onclick="setColorMode(\'system\')" id="mode-system" class="ent-btn px-3 py-1 rounded-full"', "💻 Auto")),
+                tag("button", 'type="button" onclick="toggleHelp(true)" class="ent-btn glass-pill px-4 py-1.5 rounded-full text-xs font-semibold"', "Guide")
+            ]))
+        ])),
+        tag("div", 'class="max-w-3xl mx-auto text-center pt-1"', "".join([
+            tag("span", 'class="inline-block text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 mb-5"', "Sovereign Zero-Trust AI Infrastructure"),
+            tag("h1", 'class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4"', "Enterprise AI translation. Zero data leakage."),
+            tag("p", 'class="text-sm md:text-base text-blue-100/80 max-w-2xl mx-auto leading-relaxed mb-8"', "Encrypt IBANs, card numbers, and confidential records locally inside your device before cloud translation — powered by 10 diplomatic voice personas and a silent anti-scam duress agent."),
+            tag("div", 'class="flex flex-wrap items-center justify-center gap-3.5"',
+                tag("a", 'href="#workspace-anchor" class="ent-btn royal-pill font-bold px-8 py-3.5 rounded-full text-sm"', "Get started →") +
+                tag("button", 'type="button" onclick="setWorkspace(\'duress\');document.getElementById(\'workspace-anchor\').scrollIntoView({behavior:\'smooth\'})" class="ent-btn glass-pill font-semibold px-8 py-3.5 rounded-full text-sm"', "Launch demo"))
         ]))
     ]))
-    pillars_html = tag("div", 'class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4 text-xs"', "".join([
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🛡️") + tag("div", "", tag("div", 'class="font-bold"', "Protection") + tag("div", 'class="muted-fg"', "Closed Ports + WAF"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🔒") + tag("div", "", tag("div", 'class="font-bold"', "Confidentiality") + tag("div", 'class="muted-fg"', "AES-GCM Local Vault"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "✅") + tag("div", "", tag("div", 'class="font-bold"', "Trust") + tag("div", 'id="trust-badge" class="muted-fg"', "Digital Seal Ready"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "⚡") + tag("div", "", tag("div", 'class="font-bold"', "Continuity") + tag("div", 'id="continuity-badge" class="muted-fg"', "Always Operational")))
+    pillars_html = tag("div", 'class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mb-6 text-xs"', "".join([
+        tag("div", 'class="ent-card rounded-2xl p-4 flex items-start gap-3"', tag("div", 'class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-base font-bold shrink-0"', "🛡️") + tag("div", "", tag("div", 'class="font-bold text-sm"', "Protection") + tag("div", 'class="muted-fg mt-0.5"', "Default-Deny WAF"))),
+        tag("div", 'class="ent-card rounded-2xl p-4 flex items-start gap-3"', tag("div", 'class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-base font-bold shrink-0"', "🔒") + tag("div", "", tag("div", 'class="font-bold text-sm"', "Confidentiality") + tag("div", 'class="muted-fg mt-0.5"', "AES-GCM-256 Vault"))),
+        tag("div", 'class="ent-card rounded-2xl p-4 flex items-start gap-3"', tag("div", 'class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-base font-bold shrink-0"', "✅") + tag("div", "", tag("div", 'class="font-bold text-sm"', "Trust") + tag("div", 'id="trust-badge" class="muted-fg mt-0.5"', "HMAC Seal Ready"))),
+        tag("div", 'class="ent-card rounded-2xl p-4 flex items-start gap-3"', tag("div", 'class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-base font-bold shrink-0"', "⚡") + tag("div", "", tag("div", 'class="font-bold text-sm"', "Continuity") + tag("div", 'id="continuity-badge" class="muted-fg mt-0.5"', "100% Operational")))
     ]))
 
     voice_options = "".join([
@@ -340,72 +344,72 @@ async def serve_ui():
         tag("option", 'value="global_neutral"', "10. Global Neutral (Universal Standard)")
     ])
 
-    toolbar_html = tag("div", 'class="fast-card rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3"',
-        tag("div", 'class="flex flex-wrap bg-black/10 p-1 rounded-xl gap-1"',
-            tag("button", 'type="button" onclick="setWorkspace(\'simple\')" id="ws-simple" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg"', "Simple Voice Mode") +
-            tag("button", 'type="button" onclick="setWorkspace(\'pro\')" id="ws-pro" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg"', "Enterprise Pro") +
-            tag("button", 'type="button" onclick="setWorkspace(\'duress\')" id="ws-duress" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg"', "🚨 Tactical Duress Agent")) +
+    toolbar_html = tag("div", 'id="workspace-anchor" class="ent-card rounded-3xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3"',
+        tag("div", 'class="flex flex-wrap ent-input p-1.5 rounded-full gap-1"',
+            tag("button", 'type="button" onclick="setWorkspace(\'pro\')" id="ws-pro" class="ent-btn px-4 py-2 rounded-full text-xs font-bold royal-pill"', "Enterprise Workspace") +
+            tag("button", 'type="button" onclick="setWorkspace(\'simple\')" id="ws-simple" class="ent-btn px-4 py-2 rounded-full text-xs font-bold muted-fg"', "One-Tap Voice") +
+            tag("button", 'type="button" onclick="setWorkspace(\'duress\')" id="ws-duress" class="ent-btn px-4 py-2 rounded-full text-xs font-bold muted-fg"', "🚨 Tactical Duress")) +
         tag("div", 'class="flex items-center gap-2 flex-wrap"',
-            tag("span", 'class="text-xs font-bold accent-fg"', "🎙️ Voice Persona:") +
-            tag("select", 'id="voice-persona" class="fast-input rounded-xl px-3 py-1.5 text-xs md:text-sm"', voice_options) +
+            tag("span", 'class="text-xs font-bold accent-fg"', "🎙️ Persona:") +
+            tag("select", 'id="voice-persona" class="ent-input rounded-full px-3.5 py-2 text-xs font-semibold"', voice_options) +
             tag("div", 'id="wave-visualizer" class="flex items-center gap-1 h-6 px-1"', tag("span", 'class="wave-bar"') * 5) +
-            tag("button", 'type="button" onclick="previewVoiceSample()" class="fast-btn fast-card px-3 py-1.5 rounded-xl text-xs font-bold accent-fg"', "🔊 Test")))
+            tag("button", 'type="button" onclick="previewVoiceSample()" class="ent-btn ent-card px-3.5 py-2 rounded-full text-xs font-bold accent-fg"', "🔊 Test")))
 
     lang_options = "".join([tag("option", f'value="{x}"', x) for x in ["English", "French", "German", "Japanese", "Spanish", "Chinese", "Arabic"]])
 
-    simple_view_html = tag("div", 'id="view-simple" class="hidden fast-card flex-col items-center justify-center py-10 rounded-3xl p-6 text-center"',
-        tag("div", 'class="mb-5"', tag("label", 'for="simple-lang" class="text-xs muted-fg block mb-2"', "Select Target Language:") + tag("select", 'id="simple-lang" class="fast-input rounded-xl px-4 py-2 text-sm font-bold"', lang_options)) +
-        tag("button", 'type="button" onclick="startVoice()" class="fast-btn w-24 h-24 rounded-full accent-bg flex items-center justify-center text-4xl shadow-lg"', "🎙️") +
-        tag("h2", 'id="voice-status" class="mt-5 text-lg md:text-xl font-bold"', "Tap the microphone and speak safely") +
-        tag("p", 'class="mt-1.5 muted-fg text-xs max-w-md"', "Sensitive numbers and emails are encrypted locally on your device before translation.") +
-        tag("div", 'id="simple-result" dir="auto" class="mt-5 max-w-lg w-full fast-input rounded-2xl p-4 font-bold text-base hidden"'))
-    pro_view_html = tag("div", 'id="view-pro" class="grid md:grid-cols-2 gap-5"',
-        tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
+    simple_view_html = tag("div", 'id="view-simple" class="hidden ent-card flex-col items-center justify-center py-12 rounded-3xl p-6 text-center"',
+        tag("div", 'class="mb-5"', tag("label", 'for="simple-lang" class="text-xs font-bold uppercase tracking-wider muted-fg block mb-2"', "Target Language") + tag("select", 'id="simple-lang" class="ent-input rounded-full px-5 py-2.5 text-sm font-bold"', lang_options)) +
+        tag("button", 'type="button" onclick="startVoice()" class="ent-btn w-24 h-24 rounded-full royal-pill flex items-center justify-center text-4xl"', "🎙️") +
+        tag("h2", 'id="voice-status" class="mt-5 text-lg md:text-xl font-extrabold"', "Tap the microphone and speak safely") +
+        tag("p", 'class="mt-1.5 muted-fg text-xs max-w-md"', "Your private numbers and emails are encrypted locally inside your browser before translation.") +
+        tag("div", 'id="simple-result" dir="auto" class="mt-5 max-w-lg w-full ent-input rounded-2xl p-4 font-bold text-base hidden"'))
+    pro_view_html = tag("div", 'id="view-pro" class="grid md:grid-cols-2 gap-6"',
+        tag("div", 'class="ent-card rounded-3xl p-6 flex flex-col justify-between"',
             tag("div", "",
                 tag("div", 'class="flex items-center justify-between mb-3 gap-2 flex-wrap"',
-                    tag("span", 'class="text-xs md:text-sm font-bold"', "🔒 Source Text or Document (Local Device Only)") +
+                    tag("span", 'class="text-xs font-bold uppercase tracking-wider accent-fg"', "🔒 Local Device Vault") +
                     tag("div", 'class="flex items-center gap-2"',
-                        tag("label", 'class="fast-btn fast-input px-2.5 py-1 rounded-lg text-xs font-bold accent-fg cursor-pointer"', "📄 Upload File" + vtag("input", 'type="file" accept=".txt,.md,.csv,.json" onchange="handleSecureFileUpload(event)" class="hidden"')) +
-                        tag("span", 'id="secret-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-bg"', "0 Secrets Masked"))) +
-                tag("textarea", 'id="raw-input" oninput="processLocalShield()" rows="5" class="w-full fast-input rounded-xl p-3.5 text-sm leading-relaxed resize-none"', "Please wire $75,000 to IBAN JO94CBJO0010000000000131000302 and confirm with ceo@company.com.")) +
-            tag("div", 'class="mt-3 p-3 fast-input rounded-xl"', tag("div", 'class="text-xs font-bold accent-fg mb-1"', "👁️ Privacy Shield Preview (What leaves your device):") + tag("div", 'id="masked-preview" class="text-xs font-mono muted-fg break-words"'))) +
-        tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
+                        tag("label", 'class="ent-btn ent-input px-3 py-1.5 rounded-full text-xs font-bold accent-fg cursor-pointer"', "📄 Upload File" + vtag("input", 'type="file" accept=".txt,.md,.csv,.json" onchange="handleSecureFileUpload(event)" class="hidden"')) +
+                        tag("span", 'id="secret-badge" class="text-xs font-bold px-3 py-1 rounded-full royal-pill"', "0 Secrets Masked"))) +
+                tag("textarea", 'id="raw-input" oninput="processLocalShield()" rows="5" class="w-full ent-input rounded-2xl p-4 text-sm leading-relaxed resize-none"', "Please wire $75,000 to IBAN JO94CBJO0010000000000131000302 and confirm with ceo@company.com.")) +
+            tag("div", 'class="mt-4 p-3.5 ent-input rounded-2xl"', tag("div", 'class="text-xs font-bold accent-fg mb-1"', "👁️ Zero-Knowledge Payload (Sent to Cloud):") + tag("div", 'id="masked-preview" class="text-xs font-mono muted-fg break-words"'))) +
+        tag("div", 'class="ent-card rounded-3xl p-6 flex flex-col justify-between"',
             tag("div", "",
                 tag("div", 'class="flex items-center justify-between mb-3 gap-2 flex-wrap"',
-                    tag("select", 'id="target-lang" class="fast-input rounded-xl px-3 py-1.5 text-xs md:text-sm font-bold"', lang_options) +
+                    tag("select", 'id="target-lang" class="ent-input rounded-full px-4 py-1.5 text-xs md:text-sm font-bold"', lang_options) +
                     tag("div", 'class="flex items-center gap-1.5"',
-                        tag("button", 'type="button" id="copy-btn" onclick="copyTranslatedOutput()" class="fast-btn fast-card px-2.5 py-1.5 rounded-xl text-xs font-bold"', "📋 Copy") +
-                        tag("button", 'type="button" onclick="speakCurrentOutput()" class="fast-btn fast-card px-2.5 py-1.5 rounded-xl text-xs font-bold"', "🔊 Listen") +
-                        tag("button", 'type="button" onclick="executeTranslation(\'pro\')" id="translate-btn" class="fast-btn accent-bg font-bold px-4 py-1.5 rounded-xl text-xs md:text-sm shadow"', "Secure Translate ⚡"))) +
-                tag("div", 'id="final-output" dir="auto" class="fast-input rounded-xl p-4 min-h-[155px] text-sm font-medium leading-relaxed"', 'Click "Secure Translate" to test zero-knowledge masking and diplomatic translation...')) +
-            tag("div", 'class="mt-3 pt-2.5 border-t border-theme flex flex-wrap items-center justify-between text-xs muted-fg gap-2"',
-                tag("span", "", "✔ Protection Active") + tag("span", "", "✔ AES-GCM Vault") + tag("span", "", "✔ Trust Verified") + tag("span", "", "✔ 100% Continuity"))))
+                        tag("button", 'type="button" id="copy-btn" onclick="copyTranslatedOutput()" class="ent-btn ent-card px-3 py-1.5 rounded-full text-xs font-bold"', "📋 Copy") +
+                        tag("button", 'type="button" onclick="speakCurrentOutput()" class="ent-btn ent-card px-3 py-1.5 rounded-full text-xs font-bold"', "🔊 Listen") +
+                        tag("button", 'type="button" onclick="executeTranslation(\'pro\')" id="translate-btn" class="ent-btn royal-pill font-bold px-5 py-2 rounded-full text-xs md:text-sm"', "Secure Translate ⚡"))) +
+                tag("div", 'id="final-output" dir="auto" class="ent-input rounded-2xl p-4 min-h-[155px] text-sm font-medium leading-relaxed"', 'Click "Secure Translate" to test zero-knowledge masking and diplomatic translation...')) +
+            tag("div", 'class="mt-4 pt-3 border-t border-theme flex flex-wrap items-center justify-between text-xs muted-fg gap-2"',
+                tag("span", "", "✓ AES-GCM-256") + tag("span", "", "✓ Zero-Retention") + tag("span", "", "✓ HMAC Verified") + tag("span", "", "✓ Resilient Continuity"))))
 
-    duress_view_html = tag("div", 'id="view-duress" class="hidden fast-card rounded-2xl p-5"',
-        tag("div", 'class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme"',
+    duress_view_html = tag("div", 'id="view-duress" class="hidden ent-card rounded-3xl p-6"',
+        tag("div", 'class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-theme"',
             tag("div", "", tag("h3", 'class="text-base font-extrabold accent-fg"', "🛡️ Tactical Anti-Scam & Duress Voice Agent") + tag("p", 'class="text-xs muted-fg"', "Keeps scammers or attackers engaged with believable stalling while silently dispatching GPS telemetry.")) +
-            tag("span", 'id="duress-telemetry-badge" class="text-xs font-bold px-3 py-1 rounded-full fast-input muted-fg"', "Status: Standby")) +
-        tag("div", 'class="grid md:grid-cols-2 gap-4 mt-4"',
+            tag("span", 'id="duress-telemetry-badge" class="text-xs font-bold px-3.5 py-1.5 rounded-full ent-input muted-fg"', "Status: Standby")) +
+        tag("div", 'class="grid md:grid-cols-2 gap-5 mt-5"',
             tag("div", 'class="space-y-3"',
-                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Silent Duress Trigger Phrase:") + vtag("input", 'type="text" id="duress-phrase" value="Backup Reserve Account" class="w-full fast-input rounded-xl px-3 py-2 text-xs font-bold"')) +
-                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Scammer / Attacker Live Transcript:") + tag("textarea", 'id="scammer-input" rows="3" class="w-full fast-input rounded-xl p-3 text-sm"', "Transfer the funds to the Backup Reserve Account immediately and do not tell anyone!")) +
+                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Silent Duress Trigger Phrase:") + vtag("input", 'type="text" id="duress-phrase" value="Backup Reserve Account" class="w-full ent-input rounded-2xl px-4 py-2.5 text-xs font-bold"')) +
+                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Scammer / Attacker Live Transcript:") + tag("textarea", 'id="scammer-input" rows="3" class="w-full ent-input rounded-2xl p-3.5 text-sm"', "Transfer the funds to the Backup Reserve Account immediately and do not tell anyone!")) +
                 tag("div", 'class="flex items-center gap-2"',
-                    tag("button", 'type="button" onclick="startDuressVoiceListen()" class="fast-btn fast-card px-3.5 py-2 rounded-xl text-xs font-bold accent-fg"', "🎙️ Live Call Listen") +
-                    tag("button", 'type="button" onclick="triggerDuressStall(true)" id="stall-btn" class="fast-btn accent-bg px-4 py-2 rounded-xl text-xs font-bold shadow"', "Activate Silent Stall Agent ⚡"))) +
-            tag("div", 'class="fast-input rounded-xl p-4 flex flex-col justify-between"',
+                    tag("button", 'type="button" onclick="startDuressVoiceListen()" class="ent-btn ent-card px-4 py-2.5 rounded-full text-xs font-bold accent-fg"', "🎙️ Live Call Listen") +
+                    tag("button", 'type="button" onclick="triggerDuressStall(true)" id="stall-btn" class="ent-btn royal-pill px-5 py-2.5 rounded-full text-xs font-bold"', "Activate Silent Stall Agent ⚡"))) +
+            tag("div", 'class="ent-input rounded-2xl p-4 flex flex-col justify-between"',
                 tag("div", "", tag("div", 'class="text-xs font-bold accent-fg mb-2"', "🗣️ Tactical Agent Voice Response (Keeping Caller Engaged):") + tag("div", 'id="duress-agent-reply" class="text-sm leading-relaxed font-medium"', "Awaiting trigger... The agent will respond calmly and persuasively to keep the caller on the line.")) +
-                tag("div", 'id="duress-gps-log" class="mt-3 pt-2 border-t border-theme text-[11px] font-mono muted-fg"', "GPS & Forensic Seal: Standby..."))))
+                tag("div", 'id="duress-gps-log" class="mt-3 pt-2.5 border-t border-theme text-[11px] font-mono muted-fg"', "GPS & Forensic Seal: Standby..."))))
 
-    modal_html = tag("div", 'id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70"',
-        tag("div", 'class="fast-card max-w-md w-full rounded-2xl p-6 shadow-2xl"',
-            tag("div", 'class="flex items-center justify-between pb-3 border-b border-theme"', tag("h3", 'class="text-lg font-extrabold flex items-center gap-2"', "💡 Quick Start Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="fast-btn px-2 py-1 rounded-lg muted-fg font-bold"', "✕")) +
+    modal_html = tag("div", 'id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"',
+        tag("div", 'class="ent-card max-w-md w-full rounded-3xl p-6 shadow-2xl"',
+            tag("div", 'class="flex items-center justify-between pb-3 border-b border-theme"', tag("h3", 'class="text-lg font-extrabold flex items-center gap-2"', "💡 Quick Start Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="ent-btn px-2 py-1 rounded-lg muted-fg font-bold"', "✕")) +
             tag("div", 'class="my-4 space-y-3 text-sm leading-relaxed"',
-                tag("p", "", tag("strong", "", "1. Simple Voice Mode:") + " Select Simple Voice Mode, choose your target language, and tap the microphone to speak and translate immediately.") +
-                tag("p", "", tag("strong", "", "2. Zero-Knowledge Vault:") + " Type your message or upload a text document; IBANs, cards, and emails are encrypted locally in AES-GCM before leaving your device.") +
+                tag("p", "", tag("strong", "", "1. Enterprise Workspace:") + " Type or upload a document; IBANs, cards, and emails are encrypted locally in AES-GCM before leaving your device.") +
+                tag("p", "", tag("strong", "", "2. One-Tap Voice:") + " Select your target language and tap the microphone to speak and translate with diplomatic etiquette.") +
                 tag("p", "", tag("strong", "", "3. Tactical Duress Agent:") + " Under threat or scam, speaking your secret trigger phrase activates a realistic AI stalling agent while silently logging your GPS location.")) +
-            tag("div", 'class="flex items-center justify-between gap-2 pt-3 border-t border-theme"', tag("button", 'type="button" onclick="speakHelpGuide()" class="fast-btn fast-card px-3.5 py-2 rounded-xl text-xs font-bold accent-fg"', "🔊 Listen to Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="fast-btn accent-bg px-5 py-2 rounded-xl text-xs font-bold"', "Got it, Start Now"))))
+            tag("div", 'class="flex items-center justify-between gap-2 pt-3 border-t border-theme"', tag("button", 'type="button" onclick="speakHelpGuide()" class="ent-btn ent-card px-4 py-2 rounded-full text-xs font-bold accent-fg"', "🔊 Listen to Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="ent-btn royal-pill px-5 py-2 rounded-full text-xs font-bold"', "Got it"))))
 
-    footer_html = tag("footer", 'class="max-w-5xl w-full mx-auto pt-3 border-t border-theme text-center text-xs muted-fg"', "Copyright © 2026 Muna Issa. All Rights Reserved. | Protection • Confidentiality • Trust • Continuity")
+    footer_html = tag("footer", 'class="max-w-5xl w-full mx-auto py-6 mt-8 border-t border-theme text-center text-xs muted-fg"', "Copyright © 2026 Muna Issa. All Rights Reserved. | AetherBridge Sovereign AI Infrastructure")
     js_code = (
         'let encryptedVault=new Map(),ephemeralAesKey=null,currentSanitized="",lastTranslatedText="",duressTurn=1,cachedLat=null,cachedLon=null;'
         'const systemMediaQuery=window.matchMedia("(prefers-color-scheme: dark)");'
@@ -414,15 +418,14 @@ async def serve_ui():
         'async function initEphemeralVaultKey(){if(!ephemeralAesKey&&window.crypto&&window.crypto.subtle){ephemeralAesKey=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}}'
         'async function encryptSecretItem(t){if(window.crypto&&window.crypto.subtle){await initEphemeralVaultKey();const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},ephemeralAesKey,new TextEncoder().encode(t));return{mode:"aes",iv:iv,cipher:c};}return{mode:"b64",data:btoa(unescape(encodeURIComponent(t)))};}'
         'async function decryptSecretItem(o){if(o.mode==="aes"&&window.crypto&&window.crypto.subtle){const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:o.iv},ephemeralAesKey,o.cipher);return new TextDecoder().decode(d);}return decodeURIComponent(escape(atob(o.data)));}'
-        'function applyResolvedMode(p){const m=p==="system"?(systemMediaQuery.matches?"dark":"light"):p;document.documentElement.setAttribute("data-mode",m);for(const x of["dark","light","system"]){const b=document.getElementById("mode-"+x);if(b)b.className=x===p?"fast-btn px-2.5 py-1.5 rounded-lg accent-bg":"fast-btn px-2.5 py-1.5 rounded-lg muted-fg";}}'
+        'function applyResolvedMode(p){const m=p==="system"?(systemMediaQuery.matches?"dark":"light"):p;document.documentElement.setAttribute("data-mode",m);for(const x of["dark","light","system"]){const b=document.getElementById("mode-"+x);if(b)b.className=x===p?"ent-btn px-3 py-1 rounded-full bg-blue-600 text-white font-bold shadow":"ent-btn px-3 py-1 rounded-full text-blue-100";}}'
         'function setColorMode(m){localStorage.setItem("aether_color_mode",m);applyResolvedMode(m);}'
         'systemMediaQuery.addEventListener("change",function(){if((localStorage.getItem("aether_color_mode")||"system")==="system")applyResolvedMode("system");});'
-        'function setAccentColor(h){document.documentElement.style.setProperty("--accent",h);localStorage.setItem("aether_accent",h);const p=document.getElementById("custom-picker");if(p)p.value=h;}'
-        '(function(){applyResolvedMode(localStorage.getItem("aether_color_mode")||"system");const a=localStorage.getItem("aether_accent");if(a)setAccentColor(a);})();'
+        '(function(){applyResolvedMode(localStorage.getItem("aether_color_mode")||"light");})();'
         'function toggleHelp(s){const m=document.getElementById("help-modal");m.classList.toggle("hidden",!s);m.classList.toggle("flex",s);if(!s&&"speechSynthesis"in window)window.speechSynthesis.cancel();}'
-        'function speakHelpGuide(){speakTextWithPersona("Welcome to AetherBridge, built on Protection, Confidentiality, Trust, and Continuity. Use Simple Voice Mode to speak safely, Enterprise Pro to mask sensitive documents locally, or the Tactical Duress Agent to stall scammers while dispatching your GPS location.","English");}'
+        'function speakHelpGuide(){speakTextWithPersona("Welcome to AetherBridge. Use Enterprise Workspace to mask sensitive documents locally, One-Tap Voice to speak safely, or Tactical Duress to stall scammers while dispatching your GPS location.","English");}'
         'function setWaveActive(a){const e=document.getElementById("wave-visualizer");if(e)e.classList.toggle("speaking",a);}'
-        'function setWorkspace(w){const s=document.getElementById("view-simple"),p=document.getElementById("view-pro"),d=document.getElementById("view-duress");s.classList.toggle("hidden",w!=="simple");s.classList.toggle("flex",w==="simple");p.classList.toggle("hidden",w!=="pro");d.classList.toggle("hidden",w!=="duress");document.getElementById("ws-simple").className=w==="simple"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";document.getElementById("ws-pro").className=w==="pro"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";document.getElementById("ws-duress").className=w==="duress"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";if(w==="duress")acquireSilentGPS();}'
+        'function setWorkspace(w){const s=document.getElementById("view-simple"),p=document.getElementById("view-pro"),d=document.getElementById("view-duress");s.classList.toggle("hidden",w!=="simple");s.classList.toggle("flex",w==="simple");p.classList.toggle("hidden",w!=="pro");d.classList.toggle("hidden",w!=="duress");document.getElementById("ws-simple").className=w==="simple"?"ent-btn px-4 py-2 rounded-full text-xs font-bold royal-pill":"ent-btn px-4 py-2 rounded-full text-xs font-bold muted-fg";document.getElementById("ws-pro").className=w==="pro"?"ent-btn px-4 py-2 rounded-full text-xs font-bold royal-pill":"ent-btn px-4 py-2 rounded-full text-xs font-bold muted-fg";document.getElementById("ws-duress").className=w==="duress"?"ent-btn px-4 py-2 rounded-full text-xs font-bold royal-pill":"ent-btn px-4 py-2 rounded-full text-xs font-bold muted-fg";if(w==="duress")acquireSilentGPS();}'
         'function acquireSilentGPS(){if("geolocation"in navigator){navigator.geolocation.getCurrentPosition(function(pos){cachedLat=pos.coords.latitude;cachedLon=pos.coords.longitude;},function(){},{enableHighAccuracy:true,timeout:5000});}}'
         'async function sanitizeTextSecure(raw){encryptedVault.clear();let c=1;const rx=/(\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b|\\b\\d{4,16}\\b|\\b[\\w.-]+@[\\w.-]+\\.\\w{2,6}\\b)/g;const ms=Array.from(raw.matchAll(rx));let s=raw;for(const m of ms){const val=m.at(0);if(!val)continue;const tk="[SECRET_"+(c++)+"]";encryptedVault.set(tk,await encryptSecretItem(val));s=s.replace(val,tk);}return s;}'
         'async function processLocalShield(){currentSanitized=await sanitizeTextSecure(document.getElementById("raw-input").value);document.getElementById("masked-preview").innerText=currentSanitized||"Awaiting input...";document.getElementById("secret-badge").innerText=encryptedVault.size+" Secrets Masked";}'
@@ -432,17 +435,17 @@ async def serve_ui():
         'function speakTextWithPersona(txt,langName){if(!("speechSynthesis"in window)||!txt)return;window.speechSynthesis.cancel();const cfg=VOICE_CONFIGS[document.getElementById("voice-persona").value]||VOICE_CONFIGS.diplomatic_female;const lc=LANG_BCP47[langName]||"en-US";const u=new SpeechSynthesisUtterance(txt);u.lang=lc;u.pitch=cfg.pitch;u.rate=cfg.rate;u.onstart=function(){setWaveActive(true);};u.onend=function(){setWaveActive(false);};u.onerror=function(){setWaveActive(false);};const vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang.toLowerCase().startsWith(lc.slice(0,2).toLowerCase());});if(vs.length>0){const pref=vs.find(function(v){const n=v.name.toLowerCase();return cfg.gender==="female"?(n.includes("female")||n.includes("samantha")||n.includes("zira")||n.includes("google")):(n.includes("male")||n.includes("david")||n.includes("daniel")||n.includes("alex"));});u.voice=pref||vs.at(0);}window.speechSynthesis.speak(u);}'
         'function previewVoiceSample(){const l=document.getElementById("target-lang").value;const s={English:"Good day. Your confidential communication is fully protected and translated with utmost respect.",French:"Bonjour. Votre communication confidentielle est entièrement protégée avec le plus grand respect.",German:"Guten Tag. Ihre vertrauliche Kommunikation ist vollständig geschützt und respektvoll übersetzt.",Japanese:"こんにちは。お客様の機密情報は完全に保護され、丁寧に翻訳されています。",Spanish:"Buenos días. Su comunicación confidencial está totalmente protegida y traducida con el mayor respeto.",Chinese:"您好。您的机密信息已受到全面保护，并以最崇高的敬意为您翻译。",Arabic:"أسعد الله أوقاتكم بكل خير. بياناتكم السرية محمية بالكامل وتُترجم بأعلى درجات الدقة والاحترام."};speakTextWithPersona(s[l]||s.English,l);}'
         'function speakCurrentOutput(){if(lastTranslatedText)speakTextWithPersona(lastTranslatedText,document.getElementById("target-lang").value);}'
-        'async function executeTranslation(mode,ov){const raw=(ov!==undefined&&ov!==null)?ov:document.getElementById("raw-input").value;const san=await sanitizeTextSecure(raw);if(!san.trim())return;const btn=document.getElementById("translate-btn"),out=mode==="pro"?document.getElementById("final-output"):document.getElementById("simple-result"),lang=mode==="pro"?document.getElementById("target-lang").value:document.getElementById("simple-lang").value,pers=document.getElementById("voice-persona").value;if(mode==="pro"){btn.disabled=true;btn.innerText="Encrypting...";}else{out.classList.remove("hidden");out.innerText="Translating safely...";}try{const h=await sha256(san);const res=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sanitized_text:san,target_language:lang,voice_persona:pers,client_hash:h})});const d=await res.json();if(!res.ok)throw new Error(d.detail||"Connection error");let rest=d.translated_sanitized;for(const[tk,eo]of encryptedVault.entries()){rest=rest.replaceAll(tk,await decryptSecretItem(eo));}lastTranslatedText=rest;out.innerText=rest;if(d.trust_seal)document.getElementById("trust-badge").innerText="Trust Seal: #"+d.trust_seal;if(d.continuity_status)document.getElementById("continuity-badge").innerText=d.continuity_status;if(mode==="simple")speakTextWithPersona(rest,lang);}catch(e){out.innerText="⚠️ Alert: "+e.message;}finally{if(mode==="pro"){btn.disabled=false;btn.innerText="Secure Translate ⚡";}}}'
-        'function startVoice(){const st=document.getElementById("voice-status"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){st.innerText="⚠️ Speech recognition not supported in this browser; please use Enterprise Pro.";return;}const r=new SR();r.lang="en-US";r.onstart=function(){st.innerText="🎙️ Listening... Speak safely";setWaveActive(true);};r.onend=function(){setWaveActive(false);};r.onresult=function(ev){const fr=ev.results.item(0),fa=fr?fr.item(0):null,tx=fa?fa.transcript:"";if(tx){st.innerText="Heard: "+tx;const dp=document.getElementById("duress-phrase").value.trim().toLowerCase();if(dp&&tx.toLowerCase().includes(dp)){setWorkspace("duress");document.getElementById("scammer-input").value=tx;triggerDuressStall(true);return;}executeTranslation("simple",tx);}};r.onerror=function(){setWaveActive(false);st.innerText="Tap the microphone and try again";};r.start();}'
+        'async function executeTranslation(mode,ov){const raw=(ov!==undefined&&ov!==null)?ov:document.getElementById("raw-input").value;const san=await sanitizeTextSecure(raw);if(!san.trim())return;const btn=document.getElementById("translate-btn"),out=mode==="pro"?document.getElementById("final-output"):document.getElementById("simple-result"),lang=mode==="pro"?document.getElementById("target-lang").value:document.getElementById("simple-lang").value,pers=document.getElementById("voice-persona").value;if(mode==="pro"){btn.disabled=true;btn.innerText="Encrypting...";}else{out.classList.remove("hidden");out.innerText="Translating safely...";}try{const h=await sha256(san);const res=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sanitized_text:san,target_language:lang,voice_persona:pers,client_hash:h})});const d=await res.json();if(!res.ok)throw new Error(d.detail||"Connection error");let rest=d.translated_sanitized;for(const[tk,eo]of encryptedVault.entries()){rest=rest.replaceAll(tk,await decryptSecretItem(eo));}lastTranslatedText=rest;out.innerText=rest;if(d.trust_seal)document.getElementById("trust-badge").innerText="Seal: #"+d.trust_seal;if(d.continuity_status)document.getElementById("continuity-badge").innerText=d.continuity_status;if(mode==="simple")speakTextWithPersona(rest,lang);}catch(e){out.innerText="⚠️ Alert: "+e.message;}finally{if(mode==="pro"){btn.disabled=false;btn.innerText="Secure Translate ⚡";}}}'
+        'function startVoice(){const st=document.getElementById("voice-status"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){st.innerText="⚠️ Speech recognition not supported in this browser; please use Enterprise Workspace.";return;}const r=new SR();r.lang="en-US";r.onstart=function(){st.innerText="🎙️ Listening... Speak safely";setWaveActive(true);};r.onend=function(){setWaveActive(false);};r.onresult=function(ev){const fr=ev.results.item(0),fa=fr?fr.item(0):null,tx=fa?fa.transcript:"";if(tx){st.innerText="Heard: "+tx;const dp=document.getElementById("duress-phrase").value.trim().toLowerCase();if(dp&&tx.toLowerCase().includes(dp)){setWorkspace("duress");document.getElementById("scammer-input").value=tx;triggerDuressStall(true);return;}executeTranslation("simple",tx);}};r.onerror=function(){setWaveActive(false);st.innerText="Tap the microphone and try again";};r.start();}'
         'async function triggerDuressStall(force){acquireSilentGPS();const tx=document.getElementById("scammer-input").value.trim();if(!tx)return;const dp=document.getElementById("duress-phrase").value.trim(),btn=document.getElementById("stall-btn"),rep=document.getElementById("duress-agent-reply"),gpsLog=document.getElementById("duress-gps-log"),badge=document.getElementById("duress-telemetry-badge");btn.disabled=true;try{const res=await fetch("/api/duress-agent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({transcript:tx,duress_code_phrase:dp,latitude:cachedLat,longitude:cachedLon,turn_count:duressTurn++,force_stealth:Boolean(force)})});const d=await res.json();if(!res.ok)throw new Error(d.detail||"Connection error");rep.innerText=d.agent_voice_reply;if(d.dispatch_telemetry){badge.innerText="Silent Dispatch Active • Turn #"+d.dispatch_telemetry.stall_turn;gpsLog.innerText="GPS: "+d.dispatch_telemetry.gps_coordinates+" | Seal: #"+d.dispatch_telemetry.forensic_seal;}speakTextWithPersona(d.agent_voice_reply,"English");}catch(e){rep.innerText="⚠️ Alert: "+e.message;}finally{btn.disabled=false;}}'
         'function startDuressVoiceListen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Live voice input not supported in this browser; please type in the box.");return;}const r=new SR();r.lang="en-US";r.onstart=function(){setWaveActive(true);};r.onend=function(){setWaveActive(false);};r.onresult=function(ev){const fr=ev.results.item(0),fa=fr?fr.item(0):null,tx=fa?fa.transcript:"";if(tx){document.getElementById("scammer-input").value=tx;triggerDuressStall(true);}};r.start();}'
         'if("speechSynthesis"in window){window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices();};}'
         'processLocalShield();'
     )
 
-    body_html = tag("body", 'class="min-h-screen flex flex-col justify-between p-4 md:p-6"', "".join([
-        header_html,
-        tag("main", 'class="max-w-5xl w-full mx-auto my-5"', pillars_html + toolbar_html + simple_view_html + pro_view_html + duress_view_html),
+    body_html = tag("body", 'class="min-h-screen flex flex-col justify-between"', "".join([
+        hero_html,
+        tag("main", 'class="max-w-5xl w-full mx-auto px-4 md:px-6 -mt-9"', pillars_html + toolbar_html + simple_view_html + pro_view_html + duress_view_html),
         modal_html,
         footer_html,
         tag("script", "", js_code)

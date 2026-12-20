@@ -19,7 +19,7 @@ from google.genai import types
 
 app = FastAPI(
     title="AetherBridge Sovereign AI",
-    version="18.0.0-PRODUCTION",
+    version="19.0.0-CLEAN-PRODUCTION",
     docs_url=None,
     redoc_url=None,
     openapi_url=None
@@ -354,46 +354,7 @@ async def serve_ui():
         tag("button", 'type="button" onclick="startVoice()" class="fast-btn w-24 h-24 rounded-full accent-bg flex items-center justify-center text-4xl shadow-lg"', "🎙️") +
         tag("h2", 'id="voice-status" class="mt-5 text-lg md:text-xl font-bold"', "Tap the microphone and speak safely") +
         tag("p", 'class="mt-1.5 muted-fg text-xs max-w-md"', "Sensitive numbers and emails are encrypted locally on your device before translation.") +
-         pillars_html = tag("div", 'class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4 text-xs"', "".join([
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🛡️") + tag("div", "", tag("div", 'class="font-bold"', "Protection") + tag("div", 'class="muted-fg"', "Closed Ports + WAF"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🔒") + tag("div", "", tag("div", 'class="font-bold"', "Confidentiality") + tag("div", 'class="muted-fg"', "AES-GCM Local Vault"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "✅") + tag("div", "", tag("div", 'class="font-bold"', "Trust") + tag("div", 'id="trust-badge" class="muted-fg"', "Digital Seal Ready"))),
-        tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "⚡") + tag("div", "", tag("div", 'class="font-bold"', "Continuity") + tag("div", 'id="continuity-badge" class="muted-fg"', "Always Operational")))
-    ]))
-
-    voice_options = "".join([
-        tag("option", 'value="executive_male"', "1. Executive Male (Formal & Authoritative)"),
-        tag("option", 'value="diplomatic_female" selected', "2. Diplomatic Female (Polite & Refined)"),
-        tag("option", 'value="legal_formal"', "3. Legal Counsel (Strict & Precise)"),
-        tag("option", 'value="warm_concierge"', "4. Warm Concierge (Welcoming & Gentle)"),
-        tag("option", 'value="broadcast_anchor"', "5. Broadcast Anchor (Clear & Neutral)"),
-        tag("option", 'value="calm_mentor"', "6. Calm Mentor (Patient & Steady)"),
-        tag("option", 'value="pro_assistant"', "7. Executive Assistant (Concise & Polite)"),
-        tag("option", 'value="academic_scholar"', "8. Academic Scholar (Eloquent & Formal)"),
-        tag("option", 'value="medical_care"', "9. Medical Care (Compassionate & Calm)"),
-        tag("option", 'value="global_neutral"', "10. Global Neutral (Universal Standard)")
-    ])
-
-    toolbar_html = tag("div", 'class="fast-card rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3"',
-        tag("div", 'class="flex flex-wrap bg-black/10 p-1 rounded-xl gap-1"',
-            tag("button", 'type="button" onclick="setWorkspace(\'simple\')" id="ws-simple" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg"', "Simple Voice Mode") +
-            tag("button", 'type="button" onclick="setWorkspace(\'pro\')" id="ws-pro" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg"', "Enterprise Pro") +
-            tag("button", 'type="button" onclick="setWorkspace(\'duress\')" id="ws-duress" class="fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg"', "🚨 Tactical Duress Agent")) +
-        tag("div", 'class="flex items-center gap-2 flex-wrap"',
-            tag("span", 'class="text-xs font-bold accent-fg"', "🎙️ Voice Persona:") +
-            tag("select", 'id="voice-persona" class="fast-input rounded-xl px-3 py-1.5 text-xs md:text-sm"', voice_options) +
-            tag("div", 'id="wave-visualizer" class="flex items-center gap-1 h-6 px-1"', tag("span", 'class="wave-bar"') * 5) +
-            tag("button", 'type="button" onclick="previewVoiceSample()" class="fast-btn fast-card px-3 py-1.5 rounded-xl text-xs font-bold accent-fg"', "🔊 Test")))
-
-    lang_options = "".join([tag("option", f'value="{x}"', x) for x in ["English", "French", "German", "Japanese", "Spanish", "Chinese", "Arabic"]])
-
-    simple_view_html = tag("div", 'id="view-simple" class="hidden fast-card flex-col items-center justify-center py-10 rounded-3xl p-6 text-center"',
-        tag("div", 'class="mb-5"', tag("label", 'for="simple-lang" class="text-xs muted-fg block mb-2"', "Select Target Language:") + tag("select", 'id="simple-lang" class="fast-input rounded-xl px-4 py-2 text-sm font-bold"', lang_options)) +
-        tag("button", 'type="button" onclick="startVoice()" class="fast-btn w-24 h-24 rounded-full accent-bg flex items-center justify-center text-4xl shadow-lg"', "🎙️") +
-        tag("h2", 'id="voice-status" class="mt-5 text-lg md:text-xl font-bold"', "Tap the microphone and speak safely") +
-        tag("p", 'class="mt-1.5 muted-fg text-xs max-w-md"', "Sensitive numbers and emails are encrypted locally on your device before translation.") +
         tag("div", 'id="simple-result" dir="auto" class="mt-5 max-w-lg w-full fast-input rounded-2xl p-4 font-bold text-base hidden"'))
-   tag("div", 'id="simple-result" dir="auto" class="mt-5 max-w-lg w-full fast-input rounded-2xl p-4 font-bold text-base hidden"'))
     pro_view_html = tag("div", 'id="view-pro" class="grid md:grid-cols-2 gap-5"',
         tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
             tag("div", "",
@@ -441,6 +402,29 @@ async def serve_ui():
             tag("div", 'class="flex items-center justify-between gap-2 pt-3 border-t border-theme"', tag("button", 'type="button" onclick="speakHelpGuide()" class="fast-btn fast-card px-3.5 py-2 rounded-xl text-xs font-bold accent-fg"', "🔊 Listen to Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="fast-btn accent-bg px-5 py-2 rounded-xl text-xs font-bold"', "Got it, Start Now"))))
 
     footer_html = tag("footer", 'class="max-w-5xl w-full mx-auto pt-3 border-t border-theme text-center text-xs muted-fg"', "Copyright © 2026 Muna Issa. All Rights Reserved. | Protection • Confidentiality • Trust • Continuity")
+    js_code = (
+        'let encryptedVault=new Map(),ephemeralAesKey=null,currentSanitized="",lastTranslatedText="",duressTurn=1,cachedLat=null,cachedLon=null;'
+        'const systemMediaQuery=window.matchMedia("(prefers-color-scheme: dark)");'
+        'const VOICE_CONFIGS={executive_male:{pitch:.82,rate:.92,gender:"male"},diplomatic_female:{pitch:1.08,rate:.94,gender:"female"},legal_formal:{pitch:.88,rate:.9,gender:"male"},warm_concierge:{pitch:1.15,rate:.93,gender:"female"},broadcast_anchor:{pitch:.95,rate:.98,gender:"male"},calm_mentor:{pitch:.9,rate:.84,gender:"male"},pro_assistant:{pitch:1.05,rate:.97,gender:"female"},academic_scholar:{pitch:.86,rate:.89,gender:"male"},medical_care:{pitch:1.04,rate:.88,gender:"female"},global_neutral:{pitch:1,rate:.95,gender:"female"}};'
+        'const LANG_BCP47={English:"en-US",French:"fr-FR",German:"de-DE",Japanese:"ja-JP",Spanish:"es-ES",Chinese:"zh-CN",Arabic:"ar-SA"};'
+        'async function initEphemeralVaultKey(){if(!ephemeralAesKey&&window.crypto&&window.crypto.subtle){ephemeralAesKey=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}}'
+        'async function encryptSecretItem(t){if(window.crypto&&window.crypto.subtle){await initEphemeralVaultKey();const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},ephemeralAesKey,new TextEncoder().encode(t));return{mode:"aes",iv:iv,cipher:c};}return{mode:"b64",data:btoa(unescape(encodeURIComponent(t)))};}'
+        'async function decryptSecretItem(o){if(o.mode==="aes"&&window.crypto&&window.crypto.subtle){const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:o.iv},ephemeralAesKey,o.cipher);return new TextDecoder().decode(d);}return decodeURIComponent(escape(atob(o.data)));}'
+        'function applyResolvedMode(p){const m=p==="system"?(systemMediaQuery.matches?"dark":"light"):p;document.documentElement.setAttribute("data-mode",m);for(const x of["dark","light","system"]){const b=document.getElementById("mode-"+x);if(b)b.className=x===p?"fast-btn px-2.5 py-1.5 rounded-lg accent-bg":"fast-btn px-2.5 py-1.5 rounded-lg muted-fg";}}'
+        'function setColorMode(m){localStorage.setItem("aether_color_mode",m);applyResolvedMode(m);}'
+        'systemMediaQuery.addEventListener("change",function(){if((localStorage.getItem("aether_color_mode")||"system")==="system")applyResolvedMode("system");});'
+        'function setAccentColor(h){document.documentElement.style.setProperty("--accent",h);localStorage.setItem("aether_accent",h);const p=document.getElementById("custom-picker");if(p)p.value=h;}'
+        '(function(){applyResolvedMode(localStorage.getItem("aether_color_mode")||"system");const a=localStorage.getItem("aether_accent");if(a)setAccentColor(a);})();'
+        'function toggleHelp(s){const m=document.getElementById("help-modal");m.classList.toggle("hidden",!s);m.classList.toggle("flex",s);if(!s&&"speechSynthesis"in window)window.speechSynthesis.cancel();}'
+        'function speakHelpGuide(){speakTextWithPersona("Welcome to AetherBridge, built on Protection, Confidentiality, Trust, and Continuity. Use Simple Voice Mode to speak safely, Enterprise Pro to mask sensitive documents locally, or the Tactical Duress Agent to stall scammers while dispatching your GPS location.","English");}'
+        'function setWaveActive(a){const e=document.getElementById("wave-visualizer");if(e)e.classList.toggle("speaking",a);}'
+        'function setWorkspace(w){const s=document.getElementById("view-simple"),p=document.getElementById("view-pro"),d=document.getElementById("view-duress");s.classList.toggle("hidden",w!=="simple");s.classList.toggle("flex",w==="simple");p.classList.toggle("hidden",w!=="pro");d.classList.toggle("hidden",w!=="duress");document.getElementById("ws-simple").className=w==="simple"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";document.getElementById("ws-pro").className=w==="pro"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";document.getElementById("ws-duress").className=w==="duress"?"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold accent-bg":"fast-btn px-3 py-1.5 rounded-lg text-xs font-bold muted-fg";if(w==="duress")acquireSilentGPS();}'
+        'function acquireSilentGPS(){if("geolocation"in navigator){navigator.geolocation.getCurrentPosition(function(pos){cachedLat=pos.coords.latitude;cachedLon=pos.coords.longitude;},function(){},{enableHighAccuracy:true,timeout:5000});}}'
+        'async function sanitizeTextSecure(raw){encryptedVault.clear();let c=1;const rx=/(\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b|\\b\\d{4,16}\\b|\\b[\\w.-]+@[\\w.-]+\\.\\w{2,6}\\b)/g;const ms=Array.from(raw.matchAll(rx));let s=raw;for(const m of ms){const val=m.at(0);if(!val)continue;const tk="[SECRET_"+(c++)+"]";encryptedVault.set(tk,await encryptSecretItem(val));s=s.replace(val,tk);}return s;}'
+        'async function processLocalShield(){currentSanitized=await sanitizeTextSecure(document.getElementById("raw-input").value);document.getElementById("masked-preview").innerText=currentSanitized||"Awaiting input...";document.getElementById("secret-badge").innerText=encryptedVault.size+" Secrets Masked";}'
+        'function handleSecureFileUpload(ev){const fl=ev.target.files;if(!fl||fl.length===0)return;const f=fl.item(0);if(f.size>15000){alert("Please upload a text file smaller than 15 KB.");return;}const r=new FileReader();r.onload=async function(e){document.getElementById("raw-input").value=e.target.result;await processLocalShield();};r.readAsText(f);}'
+        'function copyTranslatedOutput(){if(!lastTranslatedText)return;navigator.clipboard.writeText(lastTranslatedText);const b=document.getElementById("copy-btn"),p=b.innerText;b.innerText="Copied ✔";setTimeout(function(){b.innerText=p;},1500);}'
+        'async function sha256(msg){if(window.crypto&&window.crypto.subtle){const hb=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(msg));return Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");}throw new Error("Please access via HTTPS to enable Web Crypto.");}'
         'function speakTextWithPersona(txt,langName){if(!("speechSynthesis"in window)||!txt)return;window.speechSynthesis.cancel();const cfg=VOICE_CONFIGS[document.getElementById("voice-persona").value]||VOICE_CONFIGS.diplomatic_female;const lc=LANG_BCP47[langName]||"en-US";const u=new SpeechSynthesisUtterance(txt);u.lang=lc;u.pitch=cfg.pitch;u.rate=cfg.rate;u.onstart=function(){setWaveActive(true);};u.onend=function(){setWaveActive(false);};u.onerror=function(){setWaveActive(false);};const vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang.toLowerCase().startsWith(lc.slice(0,2).toLowerCase());});if(vs.length>0){const pref=vs.find(function(v){const n=v.name.toLowerCase();return cfg.gender==="female"?(n.includes("female")||n.includes("samantha")||n.includes("zira")||n.includes("google")):(n.includes("male")||n.includes("david")||n.includes("daniel")||n.includes("alex"));});u.voice=pref||vs.at(0);}window.speechSynthesis.speak(u);}'
         'function previewVoiceSample(){const l=document.getElementById("target-lang").value;const s={English:"Good day. Your confidential communication is fully protected and translated with utmost respect.",French:"Bonjour. Votre communication confidentielle est entièrement protégée avec le plus grand respect.",German:"Guten Tag. Ihre vertrauliche Kommunikation ist vollständig geschützt und respektvoll übersetzt.",Japanese:"こんにちは。お客様の機密情報は完全に保護され、丁寧に翻訳されています。",Spanish:"Buenos días. Su comunicación confidencial está totalmente protegida y traducida con el mayor respeto.",Chinese:"您好。您的机密信息已受到全面保护，并以最崇高的敬意为您翻译。",Arabic:"أسعد الله أوقاتكم بكل خير. بياناتكم السرية محمية بالكامل وتُترجم بأعلى درجات الدقة والاحترام."};speakTextWithPersona(s[l]||s.English,l);}'
         'function speakCurrentOutput(){if(lastTranslatedText)speakTextWithPersona(lastTranslatedText,document.getElementById("target-lang").value);}'

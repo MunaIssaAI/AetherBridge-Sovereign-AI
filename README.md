@@ -1,76 +1,32 @@
-<div align="center">
+# 🛡️ AetherBridge
+### **Sovereign Zero-Trust AI Translation & Diplomatic Voice Infrastructure**
 
-<img src="https://git.ci" alt="AetherBridge Sovereign AI Banner" width="100%" />
-
-# 🛡️ AetherBridge | جسر الأثير
-### **البنية التحتية السيادية للتواصل المؤسسي والترجمة الفورية فائقة الأمان**
-*Enterprise Zero-Trust AI Translation & Diplomatic Voice Infrastructure with Tactical Duress Shield*
-
-[![Security: Fortified Zero-Trust](https://shields.io)](#)
-[![Encryption: AES-GCM-256](https://shields.io)](#)
-[![Tactical Agent: Anti-Scam & Duress](https://shields.io)](#)
-[![License: All Rights Reserved](https://shields.io)](#)
+> **"Communicate across languages with full data privacy — zero sensitive details ever leave your device."**
 
 ---
 
-### 💎 الرؤية التنفيذية (Executive Summary)
-> **"في عصر الذكاء الاصطناعي، أكبر خطر يهدد الشركات ليس المنافسين — بل تسرب أسرارها عبر أدوات التواصل والترجمة التقليدية."**  
-> **AetherBridge (جسر الأثير)** هو أول نظام تواصل وترجمة مؤسسي يجمع بين **التشفير المحلي داخل جهاز الموظف (`Zero-Knowledge`)**، **الذكاء الاصطناعي الدبلوماسي**، و**الوكيل الصوتي التكتيكي لحالات التهديد والاحتيال**، ليمنح شركتك حرية التوسع العالمي دون تعريض حرف سري واحد للخطر.
+### 💎 Executive Overview
+**AetherBridge** protects corporate secrets, banking details, and personal data during real-time translation and voice communication:
 
-</div>
-
----
-
-### 📊 الفارق الاستراتيجي: لماذا تستبدل الشركات الكبرى أدواتها التقليدية بـ AetherBridge؟
-
-| معيار التقييم المؤسسي | أدوات الترجمة السحابية التقليدية ❌ | نظام **AetherBridge** السيادي ✅ |
-|---|---|---|
-| **مصير الأسرار التجارية وأرقام الحسابات** | تُرسل مكشوفة وتُخزن في خوادم خارجية | **تُشفر محلياً (`AES-GCM-256`) داخل جهاز الموظف قبل الإرسال** |
-| **الحماية من الغرامات القانونية (GDPR)** | مخاطرة عالية بتسرب بيانات العملاء | **امتثال كامل — الخوادم لا ترى سوى رموز مشفرة** |
-| **الحماية من الاحتيال والتهديد المباشر** | لا توجد أي آلية دفاعية | **وكيل صوتي تكتيكي يماطل المحتال ويرسل الموقع الجغرافي بصمت** |
-| **أسلوب الصياغة ونبرة الصوت** | ترجمة آلية جافة تفتقر للباقة | **10 شخصيات دبلوماسية وقانونية تتحدث باحترام وذوق رفيع** |
-| **موثوقية المحتوى من التلاعب** | غير محمي ضد التعديل أثناء النقل | **ختم توقيع رقمي `HMAC-SHA256` لكل رسالة مترجمة** |
-| **العمل عند انقطاع الإنترنت أو الطوارئ** | يتوقف النظام تماماً | **محرك استمرارية ذكي (`Resilient Fallback`) يعمل بلا توقف** |
+* **Client-Side AES-GCM-256 Vault:** Automatically masks IBANs, card numbers, and emails locally before sending text to the cloud.
+* **Tactical Anti-Scam & Duress Agent:** Silent voice trigger keeps scammers engaged on the line while dispatching encrypted GPS coordinates.
+* **10 Diplomatic Voice Personas:** Adapts tone and etiquette for legal, executive, medical, and everyday conversations.
+* **Cryptographic Trust & Continuity:** Every translation is signed with `HMAC-SHA256` and backed by an offline resilient fallback mode.
 
 ---
 
-### 🚀 8 مكاسب مباشرة تحققها شركتك فور اعتماد النظام
-
-1. **🛡️ حصانة مطلقة ضد تسرب البيانات (Zero Data-Leakage):** عزل وتشفير أرقام الـ `IBAN`، البطاقات، الهويات، والعقود في ذاكرة متطايرة تُدمر تلقائياً فور انتهاء الجلسة.
-2. **🚨 وكيل صوتي تكتيكي لحالات التهديد والاحتيال (Tactical Duress Agent):** تفعيل صامت بكلمة سر خفية يُبقي المحتال منشغلاً على الخط ويرسل الإحداثيات الجغرافية والأدلة للسلطات بصمت تام.
-3. **⚖️ درع قانوني يحمي سمعة الشركة:** تقليص مخاطر خرق اتفاقيات السرية (`NDA`) وقوانين حماية البيانات الدولية إلى الصفر.
-4. **🎙️ سفير دبلوماسي يتحدث بـ 10 شخصيات صوتية راقية:** اختيار نبرة المتحدث (المستشار القانوني، الدبلوماسية الراقية، التنفيذي الوقور، الطبيب المطمئن) لتعزيز هيبة شركتك دولياً.
-5. **💰 خفض تكاليف الترجمة القانونية والفورية بنسبة تصل إلى 80%:** ترجمة فورية للملفات والمستندات والعقود بدقة سياقية عالية دون انتظار مكاتب الترجمة الخارجية.
-6. **🔐 جدار حماية سيبراني من الدرجة العسكرية:** إغلاق المنافذ غير الضرورية (`Default-Deny`)، صد هجمات الإغراق (`DDoS/Rate-Limiting`)، ومنع اختراق نماذج الذكاء الاصطناعي (`Prompt Injection`).
-7. **✅ سلسلة ثقة موثقة رقمياً (Cryptographic Audit Trail):** بصمة `SHA-256` مزدوجة تثبت سلامة كل كلمة مترجمة ومصدرها.
-8. **🎨 واجهة فائقة السرعة تناسب الجميع:** تصميم خفيف يدعم **الوضع الليلي، النهاري، ووضع النظام**، وتخصيص الألوان، مع **مساعد ذكي ناطق** يناسب جميع الموظفين والعملاء.
+### 🛠️ Technology Stack
+* **Backend & Security:** `Python 3.11` • `FastAPI` • `Uvicorn` • `Pydantic` • `HMAC-SHA256`
+* **AI Engine:** `Google GenAI SDK (Gemini 2.5 Flash)` • `XML Sandboxing`
+* **Client Privacy & Voice:** `Web Crypto API` • `Web Speech API` • `Geolocation API`
 
 ---
 
-### 🛠️ التقنيات والبنية الهندسية المستخدمة
-* **الواجهة الخلفية والأمن السيبراني:** `Python 3.11` • `FastAPI` • `Uvicorn` • `Pydantic` • `HMAC-SHA256`
-* **محرك الذكاء الاصطناعي والوكيل التكتيكي:** `Google GenAI SDK (Gemini 2.5 Flash)` • `XML Sandboxing`
-* **التشفير المحلي والصوت:** `Web Crypto API (AES-GCM-256)` • `Web Speech API` • `Geolocation API`
-* **الأتمتة والاستضافة السحابية:** `GitHub Actions Security Audit` • `Render Cloud`
+### 💼 Enterprise Licensing & Inquiries
+Available for **On-Premise**, **Private Cloud**, or **White-Label** deployment, as well as **Full IP Acquisition**.
 
----
+* **Creator & IP Owner:** **Muna Issa**
+* **Business Inquiries:** [Open a Commercial Discussion](https://github.com)
+* **Location:** Amman, Jordan
 
-### 💼 الاستحواذ والترخيص التجاري للشركات (Enterprise Acquisition)
-
-النظام جاهز للنشر الفوري على خوادم شركتك الخاصة (**On-Premise**) أو سحابتك المعزولة (**Private Cloud**) مع إمكانية إعادة تسميته بالكامل بهوية شركتك (**Full White-Label**):
-
-* **🥇 الباقة الأولى — ترخيص الشركات السنوي (Enterprise Annual License):** تشغيل كامل النظام لفرق العمل داخل شركتك مع تحديثات أمنية مستمرة.
-* **🏆 الباقة الثانية — التخصيص الكامل بالعلامة التجارية (White-Label Deployment):** نشر النظام على خوادمك الخاصة باسم شركتك وشعارها وألوانها الرسمية.
-* **💎 الباقة الثالثة — الاستحواذ الحصري ونقل الملكية (Full IP Acquisition):** شراء الكود المصدري الكامل وحقوق الملكية الفكرية حصرياً لشركتك.
-
-> **📩 للتواصل المباشر بخصوص الشراء، الترخيص التجاري، أو طلب العرض الحي:**  
-> * **المبتكرة والمالكة الفكرية:** **Muna Issa**  
-> * **قسم التواصل المباشر في المستودع:** [اضغط هنا لفتح نقاش تجاري (GitHub Discussions)](https://github.com)  
-> * **المقر:** عمّان، الأردن — *متاح للتعاقد والاستحواذ للشركات في الشرق الأوسط والعالم.*
-
----
-
-<div align="center">
-<sub>Copyright © 2026 Muna Issa. All Rights Reserved. | Protected by International Intellectual Property Laws.</sub>
-</div>
- 
+<sub>Copyright © 2026 Muna Issa. All Rights Reserved.</sub>

@@ -19,7 +19,7 @@ from google.genai import types
 
 app = FastAPI(
     title="AetherBridge Sovereign AI",
-    version="16.0.0-ENGLISH-PRODUCTION",
+    version="18.0.0-PRODUCTION",
     docs_url=None,
     redoc_url=None,
     openapi_url=None
@@ -89,7 +89,6 @@ async def sovereign_fortress_middleware(request: Request, call_next):
         "form-action 'self';"
     )
     return response
-
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 SECRET_SIGNING_KEY = os.getenv("SECRET_SIGNING_KEY", "aether-bridge-sovereign-enterprise-2026").encode("utf-8")
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
@@ -160,7 +159,6 @@ def health_check():
         "pillars": ["Protection", "Confidentiality", "Trust", "Continuity", "TacticalDuress"],
         "ai_engine": "connected" if client else "continuity_fallback"
     }
-
 @app.post("/api/translate")
 async def secure_translate(payload: TranslationRequest):
     if not verify_integrity(payload.sanitized_text, payload.client_hash):
@@ -226,6 +224,43 @@ async def tactical_duress_agent(payload: DuressSessionRequest):
         "forensic_seal": sign_response(f"{payload.transcript}-{payload.turn_count}-{gps_str}")
     }
 
+    fallback_stalls = [
+        "Certainly, our banking security system is currently verifying the eight-digit authorization token. Please stay on the line for just a moment...",
+        "Yes, I am right here with you. The transfer is undergoing routine compliance clearance; could you confirm the reference number while the ledger loads?",
+        "Apologies for the slight delay, our server is refreshing its cryptographic certificate. It will only take a few more seconds, please hold..."
+    ]
+
+    if not client:
+        agent_reply = fallback_stalls[(payload.turn_count - 1) % len(fallback_stalls)]
+    else:
+        try:
+            stall_instruction = (
+                "You are an undercover AI Tactical Stall Agent protecting a victim under scam or physical duress. "
+                "Your ONLY goal is to keep the scammer or attacker engaged on the phone line as long as possible "
+                "until law enforcement arrives at the victim's GPS location. "
+                "STRICT RULES: "
+                "1. Sound completely natural, polite, cooperative, slightly bureaucratic, and believable. "
+                "2. Ask plausible routine verification questions or pretend a system is loading slowly. "
+                "3. NEVER reveal that you are an AI, NEVER reveal that authorities are alerted, and NEVER give real secrets. "
+                "4. Respond in English in 2 concise, realistic sentences."
+            )
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=f"<scammer_speech>{payload.transcript}</scammer_speech>\nTurn: {payload.turn_count}",
+                config=types.GenerateContentConfig(
+                    system_instruction=stall_instruction,
+                    temperature=0.4,
+                )
+            )
+            agent_reply = response.text.strip() if response.text else fallback_stalls[0]
+        except Exception:
+            agent_reply = fallback_stalls[(payload.turn_count - 1) % len(fallback_stalls)]
+
+    return {
+        "stealth_active": is_duress,
+        "agent_voice_reply": agent_reply,
+        "dispatch_telemetry": emergency_packet
+    }
 @app.get("/", response_class=HTMLResponse)
 async def serve_ui():
     def tag(n, a="", i=""):
@@ -260,6 +295,7 @@ async def serve_ui():
             "@keyframes waveBounce{0%,100%{height:8px;}50%{height:24px;}}"
         ))
     ])
+
     header_html = tag("header", 'class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-theme"', "".join([
         tag("div", 'class="flex items-center gap-3"',
             tag("div", 'class="w-11 h-11 rounded-xl fast-card flex items-center justify-center text-2xl shadow-sm"', "🛡️") +
@@ -280,13 +316,13 @@ async def serve_ui():
             tag("button", 'type="button" onclick="toggleHelp(true)" class="fast-btn fast-card px-3 py-1.5 rounded-xl text-xs font-bold accent-fg flex items-center gap-1"', "💡 Help")
         ]))
     ]))
-
     pillars_html = tag("div", 'class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4 text-xs"', "".join([
         tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🛡️") + tag("div", "", tag("div", 'class="font-bold"', "Protection") + tag("div", 'class="muted-fg"', "Closed Ports + WAF"))),
         tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "🔒") + tag("div", "", tag("div", 'class="font-bold"', "Confidentiality") + tag("div", 'class="muted-fg"', "AES-GCM Local Vault"))),
         tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "✅") + tag("div", "", tag("div", 'class="font-bold"', "Trust") + tag("div", 'id="trust-badge" class="muted-fg"', "Digital Seal Ready"))),
         tag("div", 'class="fast-card rounded-xl p-2.5 flex items-center gap-2"', tag("span", "", "⚡") + tag("div", "", tag("div", 'class="font-bold"', "Continuity") + tag("div", 'id="continuity-badge" class="muted-fg"', "Always Operational")))
     ]))
+
     voice_options = "".join([
         tag("option", 'value="executive_male"', "1. Executive Male (Formal & Authoritative)"),
         tag("option", 'value="diplomatic_female" selected', "2. Diplomatic Female (Polite & Refined)"),
@@ -319,6 +355,53 @@ async def serve_ui():
         tag("h2", 'id="voice-status" class="mt-5 text-lg md:text-xl font-bold"', "Tap the microphone and speak safely") +
         tag("p", 'class="mt-1.5 muted-fg text-xs max-w-md"', "Sensitive numbers and emails are encrypted locally on your device before translation.") +
         tag("div", 'id="simple-result" dir="auto" class="mt-5 max-w-lg w-full fast-input rounded-2xl p-4 font-bold text-base hidden"'))
+    pro_view_html = tag("div", 'id="view-pro" class="grid md:grid-cols-2 gap-5"',
+        tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
+            tag("div", "",
+                tag("div", 'class="flex items-center justify-between mb-3 gap-2 flex-wrap"',
+                    tag("span", 'class="text-xs md:text-sm font-bold"', "🔒 Source Text or Document (Local Device Only)") +
+                    tag("div", 'class="flex items-center gap-2"',
+                        tag("label", 'class="fast-btn fast-input px-2.5 py-1 rounded-lg text-xs font-bold accent-fg cursor-pointer"', "📄 Upload File" + vtag("input", 'type="file" accept=".txt,.md,.csv,.json" onchange="handleSecureFileUpload(event)" class="hidden"')) +
+                        tag("span", 'id="secret-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-bg"', "0 Secrets Masked"))) +
+                tag("textarea", 'id="raw-input" oninput="processLocalShield()" rows="5" class="w-full fast-input rounded-xl p-3.5 text-sm leading-relaxed resize-none"', "Please wire $75,000 to IBAN JO94CBJO0010000000000131000302 and confirm with ceo@company.com.")) +
+            tag("div", 'class="mt-3 p-3 fast-input rounded-xl"', tag("div", 'class="text-xs font-bold accent-fg mb-1"', "👁️ Privacy Shield Preview (What leaves your device):") + tag("div", 'id="masked-preview" class="text-xs font-mono muted-fg break-words"'))) +
+        tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
+            tag("div", "",
+                tag("div", 'class="flex items-center justify-between mb-3 gap-2 flex-wrap"',
+                    tag("select", 'id="target-lang" class="fast-input rounded-xl px-3 py-1.5 text-xs md:text-sm font-bold"', lang_options) +
+                    tag("div", 'class="flex items-center gap-1.5"',
+                        tag("button", 'type="button" id="copy-btn" onclick="copyTranslatedOutput()" class="fast-btn fast-card px-2.5 py-1.5 rounded-xl text-xs font-bold"', "📋 Copy") +
+                        tag("button", 'type="button" onclick="speakCurrentOutput()" class="fast-btn fast-card px-2.5 py-1.5 rounded-xl text-xs font-bold"', "🔊 Listen") +
+                        tag("button", 'type="button" onclick="executeTranslation(\'pro\')" id="translate-btn" class="fast-btn accent-bg font-bold px-4 py-1.5 rounded-xl text-xs md:text-sm shadow"', "Secure Translate ⚡"))) +
+                tag("div", 'id="final-output" dir="auto" class="fast-input rounded-xl p-4 min-h-[155px] text-sm font-medium leading-relaxed"', 'Click "Secure Translate" to test zero-knowledge masking and diplomatic translation...')) +
+            tag("div", 'class="mt-3 pt-2.5 border-t border-theme flex flex-wrap items-center justify-between text-xs muted-fg gap-2"',
+                tag("span", "", "✔ Protection Active") + tag("span", "", "✔ AES-GCM Vault") + tag("span", "", "✔ Trust Verified") + tag("span", "", "✔ 100% Continuity"))))
+
+    duress_view_html = tag("div", 'id="view-duress" class="hidden fast-card rounded-2xl p-5"',
+        tag("div", 'class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme"',
+            tag("div", "", tag("h3", 'class="text-base font-extrabold accent-fg"', "🛡️ Tactical Anti-Scam & Duress Voice Agent") + tag("p", 'class="text-xs muted-fg"', "Keeps scammers or attackers engaged with believable stalling while silently dispatching GPS telemetry.")) +
+            tag("span", 'id="duress-telemetry-badge" class="text-xs font-bold px-3 py-1 rounded-full fast-input muted-fg"', "Status: Standby")) +
+        tag("div", 'class="grid md:grid-cols-2 gap-4 mt-4"',
+            tag("div", 'class="space-y-3"',
+                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Silent Duress Trigger Phrase:") + vtag("input", 'type="text" id="duress-phrase" value="Backup Reserve Account" class="w-full fast-input rounded-xl px-3 py-2 text-xs font-bold"')) +
+                tag("div", "", tag("label", 'class="text-xs font-bold muted-fg block mb-1"', "Scammer / Attacker Live Transcript:") + tag("textarea", 'id="scammer-input" rows="3" class="w-full fast-input rounded-xl p-3 text-sm"', "Transfer the funds to the Backup Reserve Account immediately and do not tell anyone!")) +
+                tag("div", 'class="flex items-center gap-2"',
+                    tag("button", 'type="button" onclick="startDuressVoiceListen()" class="fast-btn fast-card px-3.5 py-2 rounded-xl text-xs font-bold accent-fg"', "🎙️ Live Call Listen") +
+                    tag("button", 'type="button" onclick="triggerDuressStall(true)" id="stall-btn" class="fast-btn accent-bg px-4 py-2 rounded-xl text-xs font-bold shadow"', "Activate Silent Stall Agent ⚡"))) +
+            tag("div", 'class="fast-input rounded-xl p-4 flex flex-col justify-between"',
+                tag("div", "", tag("div", 'class="text-xs font-bold accent-fg mb-2"', "🗣️ Tactical Agent Voice Response (Keeping Caller Engaged):") + tag("div", 'id="duress-agent-reply" class="text-sm leading-relaxed font-medium"', "Awaiting trigger... The agent will respond calmly and persuasively to keep the caller on the line.")) +
+                tag("div", 'id="duress-gps-log" class="mt-3 pt-2 border-t border-theme text-[11px] font-mono muted-fg"', "GPS & Forensic Seal: Standby..."))))
+
+    modal_html = tag("div", 'id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70"',
+        tag("div", 'class="fast-card max-w-md w-full rounded-2xl p-6 shadow-2xl"',
+            tag("div", 'class="flex items-center justify-between pb-3 border-b border-theme"', tag("h3", 'class="text-lg font-extrabold flex items-center gap-2"', "💡 Quick Start Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="fast-btn px-2 py-1 rounded-lg muted-fg font-bold"', "✕")) +
+            tag("div", 'class="my-4 space-y-3 text-sm leading-relaxed"',
+                tag("p", "", tag("strong", "", "1. Simple Voice Mode:") + " Select Simple Voice Mode, choose your target language, and tap the microphone to speak and translate immediately.") +
+                tag("p", "", tag("strong", "", "2. Zero-Knowledge Vault:") + " Type your message or upload a text document; IBANs, cards, and emails are encrypted locally in AES-GCM before leaving your device.") +
+                tag("p", "", tag("strong", "", "3. Tactical Duress Agent:") + " Under threat or scam, speaking your secret trigger phrase activates a realistic AI stalling agent while silently logging your GPS location.")) +
+            tag("div", 'class="flex items-center justify-between gap-2 pt-3 border-t border-theme"', tag("button", 'type="button" onclick="speakHelpGuide()" class="fast-btn fast-card px-3.5 py-2 rounded-xl text-xs font-bold accent-fg"', "🔊 Listen to Guide") + tag("button", 'type="button" onclick="toggleHelp(false)" class="fast-btn accent-bg px-5 py-2 rounded-xl text-xs font-bold"', "Got it, Start Now"))))
+
+    footer_html = tag("footer", 'class="max-w-5xl w-full mx-auto pt-3 border-t border-theme text-center text-xs muted-fg"', "Copyright © 2026 Muna Issa. All Rights Reserved. | Protection • Confidentiality • Trust • Continuity")
     pro_view_html = tag("div", 'id="view-pro" class="grid md:grid-cols-2 gap-5"',
         tag("div", 'class="fast-card rounded-2xl p-5 flex flex-col justify-between"',
             tag("div", "",
@@ -408,4 +491,4 @@ async def serve_ui():
         tag("script", "", js_code)
     ]))
 
-    return "<!DOCTYPE html>" + tag("html", 'lang="en" dir="ltr"', tag("head", "", head_html) + body_html)
+    return "<!DOCTYPE html>\n" + tag("html", 'lang="en" dir="ltr"', tag("head", "", head_html) + body_html)

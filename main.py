@@ -19,7 +19,7 @@ from google.genai import types
 
 app = FastAPI(
     title="AetherBridge Sovereign AI",
-    version="22.0.0-ROYAL-BLUE-EDITION",
+    version="22.1.0-ROYAL-BLUE-FLAWLESS",
     docs_url=None,
     redoc_url=None,
     openapi_url=None
@@ -80,7 +80,7 @@ async def sovereign_fortress_middleware(request: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
     response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
-    response.headers["Permissions-Policy"] = "geolocation=(self), camera=(), usb=(), payment=()"
+    response.headers["Permissions-Policy"] = "geolocation=(self), microphone=(self), camera=(), usb=(), payment=()"
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
